@@ -5,8 +5,6 @@ import TechCarousel from "@/components/sections/TechCarousel";
 import ServicesPreview from "@/components/sections/ServicesPreview";
 import ProjectsPreview from "@/components/sections/ProjectsPreview";
 import WhyUs from "@/components/sections/WhyUs";
-import TeamSection from "@/components/sections/TeamSection";
-import ContactSection from "@/components/sections/ContactSection";
 
 export const metadata: Metadata = {
   title: "Aled Core — Soluciones de Software Empresarial",
@@ -23,8 +21,6 @@ export default function HomePage() {
       <ServicesPreview />
       <ProjectsPreview />
       <WhyUs />
-      <TeamSection />
-      <ContactSection />
     </>
   );
 }

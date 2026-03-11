@@ -38,19 +38,19 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
           {/* Brand Column */}
           <div className="lg:col-span-2">
-            <Link href="/" className="flex items-center gap-3 mb-5 group">
-              <div className="relative w-10 h-10 flex-shrink-0">
+            <Link href="/" className="flex items-center mb-5 group">
+              <div className="relative flex-shrink-0 w-12 h-12 overflow-hidden">
                 <Image
-                  src="/LogoSinFondo.png"
+                  src="/logoAledCore.png"
                   alt="Aled Core"
-                  width={40}
-                  height={40}
-                  className="object-contain"
+                  width={64}
+                  height={64}
+                  className="absolute inset-0 w-full h-full object-contain scale-[1.35] group-hover:scale-[1.45] transition-transform duration-300"
                 />
               </div>
-              <span className="text-xl font-bold tracking-tight">
-                <span className="text-blue-400">Aled</span>
-                <span className="text-orange-400">Core</span>
+              <span className="text-lg font-bold tracking-tight leading-none -ml-0.5 -translate-y-1">
+                <span className="text-blue-400 group-hover:text-cyan-300 transition-colors duration-300">Aled</span>
+                <span className="text-orange-400 group-hover:text-amber-300 transition-colors duration-300">Core</span>
               </span>
             </Link>
             <p className="text-slate-400 text-sm leading-relaxed mb-6 max-w-sm">
@@ -67,13 +67,18 @@ export default function Footer() {
                 <Mail size={15} className="text-cyan-500 flex-shrink-0" />
                 contacto@aledcore.dev
               </a>
-              <div className="flex items-center gap-3 text-slate-400 text-sm">
+              <a
+                href="https://wa.me/593979140465?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20los%20servicios%20de%20Aled%20Core.%20%C2%BFPodr%C3%ADan%20ayudarme%3F"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 text-slate-400 hover:text-violet-400 transition-colors text-sm group"
+              >
                 <Phone size={15} className="text-violet-500 flex-shrink-0" />
-                +57 300 000 0000
-              </div>
+                +593 97 914 0465
+              </a>
               <div className="flex items-center gap-3 text-slate-400 text-sm">
                 <MapPin size={15} className="text-orange-500 flex-shrink-0" />
-                Colombia — Latinoamérica
+                Ambato — Ecuador
               </div>
             </div>
 

@@ -42,26 +42,26 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20">
+        <div className="flex items-center h-16 lg:h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative w-10 h-10 flex-shrink-0">
+          <Link href="/" className="flex items-center group">
+            <div className="relative flex-shrink-0 w-12 h-12 overflow-hidden">
               <Image
-                src="/LogoSinFondo.png"
+                src="/logoAledCore.png"
                 alt="Aled Core"
-                width={40}
-                height={40}
-                className="object-contain group-hover:scale-110 transition-transform duration-300"
+                width={64}
+                height={64}
+                className="absolute inset-0 w-full h-full object-contain scale-[1.35] group-hover:scale-[1.45] transition-transform duration-300"
               />
             </div>
-            <span className="text-xl font-bold tracking-tight">
-              <span className="text-blue-400">Aled</span>
-              <span className="text-orange-400">Core</span>
+            <span className="text-lg font-bold tracking-tight leading-none -ml-0.5 -translate-y-1">
+              <span className="text-blue-400 group-hover:text-cyan-300 transition-colors duration-300">Aled</span>
+              <span className="text-orange-400 group-hover:text-amber-300 transition-colors duration-300">Core</span>
             </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1">
+          {/* Desktop Navigation — aligned right */}
+          <nav className="hidden lg:flex items-center gap-1 ml-auto">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
               return (
@@ -87,20 +87,10 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* CTA Button */}
-          <div className="hidden lg:flex items-center gap-3">
-            <Link
-              href="/contact"
-              className="px-5 py-2.5 text-sm font-semibold rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 text-white hover:from-cyan-400 hover:to-violet-500 transition-all duration-300 shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/30 hover:scale-105"
-            >
-              Contáctanos
-            </Link>
-          </div>
-
           {/* Mobile Menu Toggle */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors"
+            className="lg:hidden ml-auto p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors"
             aria-label="Toggle menu"
           >
             {isOpen ? <X size={22} /> : <Menu size={22} />}
@@ -141,19 +131,7 @@ export default function Navbar() {
                   </motion.div>
                 );
               })}
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: navLinks.length * 0.07 }}
-                className="mt-2"
-              >
-                <Link
-                  href="/contact"
-                  className="flex items-center justify-center px-4 py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-500 to-violet-600 text-white"
-                >
-                  Contáctanos
-                </Link>
-              </motion.div>
+
             </nav>
           </motion.div>
         )}

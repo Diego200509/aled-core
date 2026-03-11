@@ -9,18 +9,25 @@ export interface Service {
   description: string;
   benefits: string[];
   color: string;
+  image: string;
 }
 
 export interface Project {
   id: string;
   title: string;
   description: string;
+  fullDescription: string;
   technologies: string[];
   category: string;
+  status: "completado" | "en-progreso" | "planificado";
   image: string;
-  demoUrl?: string;
   repoUrl?: string;
+  demoUrl?: string;
   featured: boolean;
+  functionalities: string[];
+  role: string;
+  team: string[];
+  date: string;
 }
 
 export interface TeamMember {
@@ -29,6 +36,7 @@ export interface TeamMember {
   role: string;
   description: string;
   avatar: string;
+  skills: string[];
   portfolioUrl: string;
   githubUrl: string;
   linkedinUrl?: string;
@@ -64,6 +72,7 @@ export const services: Service[] = [
       "Panel de administración incluido",
     ],
     color: "teal",
+    image: "/services/web-development.png",
   },
   {
     id: "mobile-development",
@@ -78,6 +87,7 @@ export const services: Service[] = [
       "Integración con servicios cloud",
     ],
     color: "purple",
+    image: "/services/mobile-development.png",
   },
   {
     id: "backend-api",
@@ -92,6 +102,7 @@ export const services: Service[] = [
       "Documentación con Swagger",
     ],
     color: "blue",
+    image: "/services/backend-api.png",
   },
   {
     id: "cloud-devops",
@@ -106,6 +117,7 @@ export const services: Service[] = [
       "Monitoreo y alertas en tiempo real",
     ],
     color: "orange",
+    image: "/services/cloud-devops.png",
   },
   {
     id: "ui-ux-design",
@@ -120,6 +132,7 @@ export const services: Service[] = [
       "Diseño responsive y accesible",
     ],
     color: "teal",
+    image: "/services/ui-ux-design.png",
   },
   {
     id: "consulting",
@@ -134,6 +147,7 @@ export const services: Service[] = [
       "Estrategia de escalabilidad",
     ],
     color: "purple",
+    image: "/services/consulting.png",
   },
 ];
 
@@ -142,67 +156,120 @@ export const services: Service[] = [
 // =============================================
 export const projects: Project[] = [
   {
-    id: "ecommerce-platform",
-    title: "NexShop — Plataforma E-Commerce",
+    id: "proyecto-final-web",
+    title: "Proyecto Final Web",
     description:
-      "Plataforma de comercio electrónico completa con catálogo de productos, carrito de compras, pasarela de pagos y panel de administración avanzado.",
-    technologies: ["Next.js", "TypeScript", "PostgreSQL", "Stripe", "Redis"],
-    category: "E-Commerce",
-    image: "/projects/ecommerce.jpg",
-    demoUrl: "https://demo.aledcore.dev",
-    featured: true,
-  },
-  {
-    id: "saas-dashboard",
-    title: "CoreMetrics — Dashboard SaaS",
-    description:
-      "Dashboard analítico en tiempo real para empresas SaaS. Visualización de KPIs, gestión de suscripciones y reportes automatizados.",
-    technologies: ["React", "Node.js", "MongoDB", "WebSockets", "Chart.js"],
-    category: "SaaS",
-    image: "/projects/dashboard.jpg",
-    demoUrl: "https://dashboard.aledcore.dev",
-    featured: true,
-  },
-  {
-    id: "health-app",
-    title: "VitalSync — App de Salud",
-    description:
-      "Aplicación móvil para el seguimiento de hábitos saludables, integración con wearables y consultas médicas virtuales.",
-    technologies: ["React Native", "TypeScript", "Firebase", "Node.js"],
-    category: "Mobile",
-    image: "/projects/health.jpg",
-    featured: true,
-  },
-  {
-    id: "erp-system",
-    title: "FlowERP — Sistema de Gestión",
-    description:
-      "Sistema ERP modular para PYMES que integra inventario, facturación, recursos humanos y contabilidad en una sola plataforma.",
-    technologies: ["Vue.js", "Django", "PostgreSQL", "Docker", "Celery"],
-    category: "ERP",
-    image: "/projects/erp.jpg",
-    featured: false,
-  },
-  {
-    id: "landing-startup",
-    title: "LaunchPad — Landing Corporativa",
-    description:
-      "Landing page de alta conversión para startup fintech con animaciones premium, formularios optimizados y analítica integrada.",
-    technologies: ["Next.js", "Framer Motion", "Tailwind CSS", "Vercel"],
+      "Plataforma web full stack para gestión de reservas hoteleras con panel administrativo y autenticación basada en roles.",
+    fullDescription:
+      "Sistema completo de gestión hotelera desarrollado con Laravel y tecnologías modernas. Incluye sistema de reservas en tiempo real, panel administrativo completo y autenticación OAuth con Google.",
+    technologies: ["Laravel", "PHP", "MySQL", "Blade", "JavaScript"],
     category: "Web",
-    image: "/projects/landing.jpg",
-    demoUrl: "https://launchpad.aledcore.dev",
-    featured: false,
+    status: "completado",
+    image: "/proyectos/Web.png",
+    repoUrl: "https://github.com/ArielParedesLozada/Proyecto-Final-Web",
+    featured: true,
+    functionalities: [
+      "Sistema de reservas con validación de disponibilidad en tiempo real",
+      "Autenticación y autorización basada en roles (Admin / Usuario)",
+      "Dashboard administrativo para gestión de habitaciones y reservas",
+      "Integración completa frontend-backend usando arquitectura MVC",
+    ],
+    role: "Desarrollo Full Stack",
+    team: ["Ariel Paredes", "Equipo de desarrollo"],
+    date: "Septiembre - Diciembre 2025",
   },
   {
-    id: "logistics-api",
-    title: "TrackFlow — API de Logística",
+    id: "proyecto-final-distribuidas",
+    title: "Proyecto Final Distribuidas",
     description:
-      "API de trazabilidad logística con rastreo en tiempo real, notificaciones push e integración con operadores de transporte.",
-    technologies: ["Node.js", "Express", "MongoDB", "Redis", "AWS Lambda"],
+      "Marketplace digital con arquitectura de microservicios, incluyendo sistema de pagos integrado y gateway API.",
+    fullDescription:
+      "Aplicación distribuida con microservicios desarrollada en .NET Core. Incluye servicio de autenticación, servicio de choferes, gateway API y frontend en React/Next.js con despliegue en la nube.",
+    technologies: ["C#", ".NET Core", "JavaScript", "React", "Docker"],
     category: "Backend",
-    image: "/projects/logistics.jpg",
+    status: "en-progreso",
+    image: "/proyectos/Distribuidas.png",
+    repoUrl: "https://github.com/ArielParedesLozada/Proyecto-Final-Distribuidas",
+    featured: true,
+    functionalities: [
+      "Arquitectura de microservicios con comunicación asíncrona",
+      "Gateway API para enrutamiento y balanceo de carga",
+      "Sistema de autenticación distribuido",
+      "Frontend cloud-native con despliegue automatizado",
+    ],
+    role: "Desarrollo Backend y Arquitectura",
+    team: ["Ariel Paredes", "Equipo de desarrollo"],
+    date: "Enero - Mayo 2025",
+  },
+  {
+    id: "proyecto-gpis",
+    title: "Proyecto GPIS",
+    description:
+      "Sistema de gestión e información con arquitectura escalable y base de datos optimizada para grandes volúmenes de datos.",
+    fullDescription:
+      "Sistema integral de gestión desarrollado para optimizar procesos empresariales. Incluye módulos de reportes, análisis de datos y dashboard interactivo.",
+    technologies: ["TypeScript", "Node.js", "PostgreSQL", "React", "AWS"],
+    category: "SaaS",
+    status: "completado",
+    image: "/proyectos/GPIS.png",
+    repoUrl: "https://github.com/ArielParedesLozada/ProyectoGPIS",
+    featured: true,
+    functionalities: [
+      "Sistema de gestión de información empresarial",
+      "Reportes y análisis de datos en tiempo real",
+      "Dashboard interactivo con visualizaciones",
+      "API RESTful con documentación completa",
+    ],
+    role: "Desarrollo Full Stack",
+    team: ["Ariel Paredes", "Equipo de desarrollo"],
+    date: "Marzo - Junio 2025",
+  },
+  {
+    id: "pacman-patrones-php",
+    title: "Pacman — Patrones PHP",
+    description:
+      "Juego de Pacman refactorizado implementando patrones de diseño en PHP con principios SOLID y patrones creacionales, estructurales y de comportamiento.",
+    fullDescription:
+      "Refactorización completa del clásico juego Pacman utilizando PHP y aplicando diversos patrones de diseño. El proyecto demuestra la implementación práctica de patrones como Factory, Strategy, Observer, Singleton y más.",
+    technologies: ["PHP", "Patrones de Diseño", "SOLID", "OOP"],
+    category: "Web",
+    status: "completado",
+    image: "/proyectos/PacMan.png",
+    repoUrl: "https://github.com/Elkinnn/PatronesPHPFront",
     featured: false,
+    functionalities: [
+      "Implementación de patrones creacionales (Factory, Builder)",
+      "Aplicación de patrones estructurales (Adapter, Decorator)",
+      "Uso de patrones de comportamiento (Strategy, Observer)",
+      "Arquitectura limpia siguiendo principios SOLID",
+    ],
+    role: "Desarrollo Backend y Arquitectura",
+    team: ["Elkin López", "Equipo de desarrollo"],
+    date: "2025",
+  },
+  {
+    id: "sistema-medico-distribuido",
+    title: "Sistema Médico Distribuido",
+    description:
+      "Aplicación distribuida con arquitectura hexagonal para gestión de centros médicos, consultas y administración de servicios de salud.",
+    fullDescription:
+      "Sistema médico distribuido desarrollado con arquitectura hexagonal (Clean Architecture). Incluye API Gateway, servicios de administración y médico, frontend en React, y base de datos con Prisma.",
+    technologies: ["Node.js", "TypeScript", "React", "Prisma", "Docker"],
+    category: "Backend",
+    status: "completado",
+    image: "/proyectos/Clinix.png",
+    repoUrl: "https://github.com/Elkinnn/PruebaDistribuidas",
+    featured: true,
+    functionalities: [
+      "Arquitectura hexagonal con separación de capas",
+      "API Gateway para enrutamiento y gestión de peticiones",
+      "Servicios independientes: Admin Service y Médico Service",
+      "Frontend React con páginas de administrador y médico",
+      "Base de datos con Prisma y scripts SQL para migraciones",
+    ],
+    role: "Desarrollo Full Stack y Arquitectura",
+    team: ["Elkin López", "Equipo de desarrollo"],
+    date: "2025",
   },
 ];
 
@@ -212,47 +279,51 @@ export const projects: Project[] = [
 export const team: TeamMember[] = [
   {
     id: "member-1",
-    name: "Alejandro Díaz",
-    role: "Lead Full Stack Developer",
+    name: "Ariel Paredes",
+    role: "Backend Developer",
     description:
-      "Arquitecto de software con pasión por las soluciones escalables. Especializado en ecosistemas JavaScript y arquitecturas cloud-native.",
-    avatar: "/team/alejandro.jpg",
-    portfolioUrl: "https://alejandro.aledcore.dev",
-    githubUrl: "https://github.com/alejandro-diaz",
-    linkedinUrl: "https://linkedin.com/in/alejandrodiaz",
+      "Especialista en infraestructura cloud y desarrollo backend. Apasionado por la automatización, los microservicios y el rendimiento.",
+    avatar: "/team/ariel.jpg",
+    skills: [".NET", "PHP", "Laravel", "SQL Server", "REST APIs"],
+    portfolioUrl: "https://arielparedeslozada.github.io/",
+    githubUrl: "https://github.com/ArielParedesLozada",
+    linkedinUrl: "https://linkedin.com/company/aled-core",
   },
   {
     id: "member-2",
-    name: "Luis Ernesto",
-    role: "Frontend Engineer & UI Designer",
+    name: "Diego Jijón",
+    role: "Frontend Developer",
     description:
       "Creador de interfaces que combinan estética y funcionalidad. Experto en React, animaciones y diseño de sistemas visuales.",
-    avatar: "/team/luis.jpg",
-    portfolioUrl: "https://luis.aledcore.dev",
-    githubUrl: "https://github.com/luis-ernesto",
-    linkedinUrl: "https://linkedin.com/in/luisernesto",
+    avatar: "/team/diego.png",
+    skills: ["React", "Next.js", "TypeScript", "Tailwind", "Figma"],
+    portfolioUrl: "https://diego200509.github.io/DiegoJijon.github.io/",
+    githubUrl: "https://github.com/Diego200509",
+    linkedinUrl: "https://linkedin.com/company/aled-core",
   },
   {
     id: "member-3",
-    name: "Emanuel Delgado",
-    role: "Backend Developer & DevOps",
+    name: "Leonel Barros",
+    role: "DevOps Engineer",
     description:
-      "Especialista en infraestructura cloud y desarrollo backend. Apasionado por la automatización, los microservicios y el rendimiento.",
-    avatar: "/team/emanuel.jpg",
-    portfolioUrl: "https://emanuel.aledcore.dev",
-    githubUrl: "https://github.com/emanuel-delgado",
-    linkedinUrl: "https://linkedin.com/in/emanueldelgado",
+      "Experto en CI/CD, contenedores y automatización de infraestructura. Garantiza despliegues estables, seguros y en tiempo récord.",
+    avatar: "/team/leonel.png",
+    skills: ["Docker", "AWS", "GitHub Actions", "Terraform", "Linux"],
+    portfolioUrl: "https://my-profile-fawn-ten.vercel.app/#hero",
+    githubUrl: "https://github.com/Leo538",
+    linkedinUrl: "https://linkedin.com/company/aled-core",
   },
   {
     id: "member-4",
-    name: "Diego Castellanos",
-    role: "Mobile Developer & QA",
+    name: "Elkin López",
+    role: "Full Stack Developer",
     description:
-      "Desarrollador móvil multiplataforma con ojo clínico para la calidad. Experto en React Native y estrategias de pruebas automatizadas.",
-    avatar: "/team/diego.jpg",
-    portfolioUrl: "https://diego.aledcore.dev",
-    githubUrl: "https://github.com/diego-castellanos",
-    linkedinUrl: "https://linkedin.com/in/diegocastellanos",
+      "Arquitecto de software con pasión por las soluciones escalables. Especializado en ecosistemas JavaScript y arquitecturas cloud-native.",
+    avatar: "/team/elkin.png",
+    skills: ["Node.js", "React", "PostgreSQL", "GraphQL", "MongoDB"],
+    portfolioUrl: "https://elkinnn.github.io/ElkinLopez.github.io/",
+    githubUrl: "https://github.com/Elkinnn",
+    linkedinUrl: "https://linkedin.com/company/aled-core",
   },
 ];
 

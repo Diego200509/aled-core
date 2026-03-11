@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Send, CheckCircle, Clock, MessageCircle } from "lucide-react";
 import SectionHeader from "@/components/ui/SectionHeader";
+import TeamSection from "@/components/sections/TeamSection";
 
 export default function ContactPage() {
   const [sending, setSending] = useState(false);
@@ -20,8 +21,11 @@ export default function ContactPage() {
 
   return (
     <div className="min-h-screen bg-slate-950 pt-20">
-      {/* Header */}
-      <section className="relative py-24 overflow-hidden">
+      {/* Team — primero */}
+      <TeamSection />
+
+      {/* Header — debajo del equipo */}
+      <section className="relative py-20 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-teal-950/20 to-slate-950" />
         <div className="absolute inset-0 dot-pattern opacity-30" />
 
@@ -39,7 +43,6 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Contact Cards */}
       <section className="pb-12">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
@@ -54,16 +57,16 @@ export default function ContactPage() {
               },
               {
                 icon: Phone,
-                title: "Teléfono",
-                value: "+57 300 000 0000",
-                href: "tel:+573000000000",
+                title: "Teléfono / WhatsApp",
+                value: "+593 97 914 0465",
+                href: "https://wa.me/593979140465?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20los%20servicios%20de%20Aled%20Core.%20%C2%BFPodr%C3%ADan%20ayudarme%3F",
                 gradient: "from-violet-500 to-purple-600",
-                desc: "Lun–Vie, 8am–6pm COT",
+                desc: "Lun–Vie, 8am–6pm ECT",
               },
               {
                 icon: MapPin,
                 title: "Ubicación",
-                value: "Colombia — LATAM",
+                value: "Ambato — Ecuador",
                 href: "#",
                 gradient: "from-orange-500 to-red-500",
                 desc: "Trabajo remoto global",
@@ -114,7 +117,7 @@ export default function ContactPage() {
                   <span className="text-sm font-semibold text-green-400">Disponibles</span>
                 </div>
                 <p className="text-slate-400 text-sm leading-relaxed">
-                  Lunes a Viernes, 8am – 6pm COT. Respondemos todas las consultas en
+                  Lunes a Viernes, 8am – 6pm ECT. Respondemos todas las consultas en
                   menos de 24 horas hábiles.
                 </p>
               </div>
@@ -184,7 +187,7 @@ export default function ContactPage() {
                     <input
                       id="phone"
                       type="tel"
-                      placeholder="+57 300 000 0000"
+                      placeholder="+593 97 914 0465"
                       className="w-full px-4 py-3 bg-slate-800/60 border border-slate-700/60 rounded-xl text-white text-sm placeholder-slate-500 focus:outline-none focus:border-cyan-500/60 focus:ring-1 focus:ring-cyan-500/20 transition-all"
                     />
                   </div>

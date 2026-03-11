@@ -32,6 +32,10 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Aled Core", url: "https://aledcore.dev" }],
   creator: "Aled Core",
+  icons: {
+    icon: "/logoAledCore.png",
+    apple: "/logoAledCore.png",
+  },
   openGraph: {
     type: "website",
     locale: "es_CO",
